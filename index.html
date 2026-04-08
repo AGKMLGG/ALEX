@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生产计划单 - 外出展示</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:Microsoft YaHei, sans-serif;}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 10px;
+}
+.screen-16-9 {
+  width: 98vw;
+  max-width: 1920px;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  padding: 14px 20px;
+  background: #1f77b4;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+.table-box {
+  flex: 1;
+  overflow: auto;
+  width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #1f77b4;
+  color: white;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 14px;
+  z-index: 10;
+}
+tbody td {
+  padding: 9px 6px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  word-wrap: break-word;
+}
+tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+.ok { color: #009900; font-weight:bold; }
+.wait { color: #ff6600; font-weight:bold; }
+</style>
+</head>
+
+<body>
+<div class="screen-16-9">
+  <div class="title">生产计划单（外出展示）</div>
+  <div class="table-box" id="scrollArea">
+    <table>
+      <thead>
+        <tr>
+          <th>客户名称</th>
+          <th>下单日期</th>
+          <th>油缸名称</th>
+          <th>油缸型号</th>
+          <th>数量</th>
+          <th>交货日期</th>
+          <th>缸筒车丝</th>
+          <th>活塞杆车丝</th>
+          <th>缸筒焊接</th>
+          <th>活塞杆焊接</th>
+          <th>装配完成</th>
+          <th>喷漆完成</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody">
+<tr><td>湖北银航</td><td>2026-03-29 10:33</td><td>举升油缸</td><td>195/1875</td><td>2</td><td>2026-04-03</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>峰腾（新程力）</td><td>2026-03-27 17:06</td><td>套臂举升油缸</td><td>160/70-2000/1580</td><td>10</td><td>2026-04-04</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>环卫直属厂</td><td>2026-03-31 13:35</td><td>压缩翻桶油缸</td><td>70/40-435/180</td><td>10</td><td>2026-04-06</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>环卫直属厂</td><td>2026-03-31 13:35</td><td>压缩推板油缸</td><td>870/2545</td><td>5</td><td>2026-04-06</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>零售（丁总）</td><td>2026-04-02 14:32</td><td>压缩推板油缸</td><td>1275/4380</td><td>1</td><td>2026-04-06</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>湖北良工</td><td>2026-03-20 13:22</td><td>地埋压实油缸</td><td>250/160-1564/1000</td><td>3</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>湖北良工</td><td>2026-03-20 13:20</td><td>地埋举升油缸</td><td>1440/4760</td><td>6</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>湖北良工</td><td>2026-03-20 13:19</td><td>地埋推铲油缸</td><td>1750/5650</td><td>3</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新聚力</td><td>2026-04-01 09:58</td><td>扫路举升油缸</td><td>100/50-1100/840</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新聚力</td><td>2026-04-01 09:58</td><td>后置吸盘油缸</td><td>40/25-420/230</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新聚力</td><td>2026-04-01 09:59</td><td>副吸盘油缸</td><td>40/25-360/180</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新聚力</td><td>2026-04-01 09:59</td><td>后门油缸</td><td>50/30-440/230</td><td>1</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>成都多马</td><td>2026-04-01 14:46</td><td>压缩举升油缸</td><td>63/40-735/465</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>成都多马</td><td>2026-04-01 14:48</td><td>翻斗油缸</td><td>80/50-985/645</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>成都多马</td><td>2026-04-01 14:50</td><td>压缩刮板油缸</td><td>100/55-880/530</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>成都多马</td><td>2026-04-01 14:51</td><td>压缩滑板油缸</td><td>100/50-1162/876</td><td>2</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-02 08:06</td><td>干扫尾门油缸</td><td>63/40-638/388</td><td>5</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>五环防撞</td><td>2026-04-02 08:07</td><td>定做油缸</td><td>80/40-530/310</td><td>4</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>成都多马</td><td>2026-04-02 08:09</td><td>压缩举升油缸</td><td>90/45-920/600</td><td>4</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>零售</td><td>2026-04-03 09:04</td><td>压缩推板油缸</td><td>1420/4360</td><td>1</td><td>2026-04-07</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>长圣专汽</td><td>2026-04-03 11:35</td><td>压缩举升油缸</td><td>70/45-1000/710</td><td>2</td><td>2026-04-07</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>长圣专汽</td><td>2026-04-03 11:35</td><td>压缩滑板油缸</td><td>80/45-980/670</td><td>2</td><td>2026-04-07</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>长圣专汽</td><td>2026-04-03 11:36</td><td>压缩翻桶油缸</td><td>63/40-550/250</td><td>2</td><td>2026-04-07</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>程力应急装备车厂</td><td>2026-04-02 13:18</td><td>压缩滑板油缸</td><td>80/45-900/560</td><td>2</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>程力应急装备车厂</td><td>2026-04-02 13:19</td><td>压缩刮板油缸（空心）</td><td>80/45-715/355</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>程力应急装备车厂</td><td>2026-04-02 13:20</td><td>压缩举升油缸</td><td>70/45-880/500</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>程力应急装备车厂</td><td>2026-04-02 13:20</td><td>压缩推板油缸</td><td>920/3030</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新程力新能源</td><td>2026-04-02 14:27</td><td>压缩举升油缸</td><td>80/45-1000/700</td><td>6</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新程力新能源</td><td>2026-04-02 14:27</td><td>压缩举升油缸</td><td>63/40-730/450</td><td>2</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新能源</td><td>2026-04-02 14:28</td><td>压缩推板油缸</td><td>1100/3700</td><td>3</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新程力新能源</td><td>2026-04-02 14:29</td><td>压缩推板油缸</td><td>1300/3700</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新程力新能源</td><td>2026-04-02 14:29</td><td>压缩推板油缸</td><td>1300/4420</td><td>3</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>新程力新能源</td><td>2026-04-02 14:50</td><td>压缩推板油缸（三节）</td><td>920/2590</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>东正峰腾</td><td>2026-04-03 08:38</td><td>移动压缩站举升油缸</td><td>90/60-712/328</td><td>2</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>东正峰腾</td><td>2026-04-03 08:38</td><td>移动压缩站推铲油缸</td><td>90/60-1240/700</td><td>2</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>东正峰腾</td><td>2026-04-03 08:39</td><td>移动压缩站锁紧油缸</td><td>50/30-350/70</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>四通航海</td><td>2026-04-03 08:40</td><td>套臂伸缩油缸</td><td>90/45-1070/750</td><td>1</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>四通航海</td><td>2026-04-03 08:41</td><td>套臂锁紧油缸</td><td>40/25-360/160</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>四通航海</td><td>2026-04-03 08:42</td><td>套臂支腿油缸</td><td>80/45-420/180</td><td>1</td><td>2026-04-08</td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='ok'>已完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>四通航海</td><td>2026-04-03 09:06</td><td>套臂举升油缸</td><td>150/70-1650/1135</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>程力应急装备车厂</td><td>2026-04-03 09:23</td><td>压缩翻桶油缸</td><td>63/35-570/220</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:20</td><td>扫路举升油缸</td><td>63/40-840/540</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:20</td><td>后门油缸</td><td>40/25-387/190</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:21</td><td>扫路车扫盘</td><td>40/25-388/170</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:22</td><td>扫路吸盘油缸</td><td>40/25-388/170</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:23</td><td>扫路举升油缸</td><td>100/50-998/580</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:24</td><td>后门油缸</td><td>63/40-640/390</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:24</td><td>扫路吸盘油缸</td><td>40/25-440/230</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>盈通专汽</td><td>2026-04-06 08:25</td><td>扫路车扫盘</td><td>40/25-388/170</td><td>2</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>零售</td><td>2026-04-06 08:27</td><td>压缩推板油缸</td><td>1180/4230</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>零售</td><td>2026-04-06 17:27</td><td>压缩翻桶油缸</td><td>63/40-540/255</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+<tr><td>零售（丁总）</td><td>2026-04-06 17:27</td><td>压缩刮板油缸</td><td>100/55-740/460</td><td>1</td><td>2026-04-08</td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td><td><span class='wait'>待完成</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const box = document.getElementById('scrollArea');
+let scrollTop = 0;
+const speed = 0.2;
+
+function autoScroll() {
+  scrollTop += speed;
+  const maxScroll = box.scrollHeight - box.clientHeight;
+  if (scrollTop > maxScroll) {
+    scrollTop = 0;
+  }
+  box.scrollTop = scrollTop;
+  requestAnimationFrame(autoScroll);
+}
+window.addEventListener('load', autoScroll);
+</script>
+</body>
+</html>
